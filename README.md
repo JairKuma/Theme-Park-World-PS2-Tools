@@ -1,4 +1,4 @@
--------------------------------------------------------------THEME PARK WORLD PS2 TOOLS-------------------------------------------------------------
+-----------------------------------------------------------THEME PARK WORLD PS2 TOOLS-----------------------------------------------------------
 
 Este repositorio contiene herramientas de edición para Theme Park World PS2 PAL (Eng, Fre, Ger)
 
