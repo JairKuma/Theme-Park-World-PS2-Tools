@@ -12,7 +12,7 @@ sobre la misma edición al Castellano o incluso para otros idiomas que no fueron
 LISTA DE HERRAMIENTAS UTILIZADAS (ordenadas alfabéticamente)
 
 Adobe Illustrator Portable: Usado para añadir el texto de las texturas de los menús  "Cargando..." para poner el nuevo LangGER 
-con una nueva forma creada para el idioma castellano
+con una nueva forma creada para el idioma castellano.
 
 Adobe Photoshop CS6 Portable: Usado para limpiar el background de "Lang" (FRE, GER, UK) y así obtener uno limpio.
 
