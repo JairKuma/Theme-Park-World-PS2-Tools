@@ -1,0 +1,61 @@
+MENU TEXTURES - Texturas de los menús
+=====================================
+
+Texturas de la pantalla de selección de idioma ("Select Language") y de las
+pantallas de carga de cada parque ("Loading..." -> "Cargando..."). Están en
+FRONTEND.WAD en formato .TGA y .SSH.
+
+ARCHIVOS
+- * limpio.png  : fondos sin texto (Fantasy, Hallow, Jungle, Space y Lang).
+- * spa.png     : las texturas finales en español.
+- LangFRE/LangGER/LangUK.ai y Cargando text illustrator.ai : archivos de
+  Adobe Illustrator con los textos.
+- molly square.TTF : la fuente que usa el juego en estos menús.
+- quitar_texto.py + mascara_texto_eng/fre/ger.png : herramienta para quitar
+  el texto "Loading..." de los fondos de carga originales.
+
+CÓMO SE HIZO
+  1. Instalé la fuente Molly Square para poder usarla en Illustrator
+     (doble clic en el .TTF -> Instalar).
+  2. Extraje FRONTEND.WAD con QuickBMS (ver carpeta QuickBMS) y convertí
+     las texturas .TGA a PNG.
+  3. Fondos limpios:
+     - Pantallas de carga: quitar_texto.py combina las versiones inglesa,
+       francesa y alemana para recuperar el fondo que hay debajo del texto
+       (la versión japonesa la usé a mano para los huecos que quedaban).
+     - Selección de idioma: limpiado a mano con Photoshop a partir de las
+       versiones inglesa, francesa, japonesa y alemana.
+  4. En Illustrator abrí el PNG del fondo, ajustando la mesa de trabajo al
+     fondo, y escribí el texto nuevo con Molly Square encima del original.
+     Cuando estaba en la posición correcta, oculté el texto original usando
+     las capas (todo está incluido en los .AI). Para "Español" creé una
+     forma nueva.
+  5. Dejé solo el texto y las formas (sin el fondo), convertí los textos en
+     trazos y lo guardé como .svg.
+  6. Convertí el .svg a PNG transparente (con mi página web
+     https://hdfl.website/svgtopng).
+  7. En Photoshop pegué ese PNG encima del fondo limpio y guardé el
+     resultado.
+  8. Con ssh_gui.py (carpeta Textures) abrí el .SSH que quería reemplazar,
+     cargué el PNG nuevo y guardé el .SSH nuevo.
+  9. Reinserté los archivos en FRONTEND.WAD con reimport2 (ver carpeta
+     QuickBMS).
+
+QUITAR_TEXTO.PY
+  Requisitos: Python 3.6 o superior y
+    pip install pillow numpy scipy opencv-python
+  Las tres máscaras deben estar en la misma carpeta que el script.
+
+    python quitar_texto.py ENG.tga FRE.tga GER.tga salida.png [intento.png]
+
+  ENG/FRE/GER son la misma textura de carga en los tres idiomas. Donde al
+  menos una versión deja ver el fondo, se usa el fondo real. Genera además
+  salida_huecos.png, con lo que no se pudo recuperar marcado en verde. Esos
+  huecos se rellenan solos o con tu propio retoque si lo pasas como
+  intento.png.
+
+NOTAS
+  - Nunca guardes el .svg de Illustrator con una imagen PNG dentro: la
+    calidad queda fatal. Guarda solo el texto y las formas, con los textos
+    convertidos en trazos.
+  - Conserva el tamaño original de cada textura.
