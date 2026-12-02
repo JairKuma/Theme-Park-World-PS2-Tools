@@ -1,0 +1,40 @@
+bfst_decode.py:
+
+Convierte los textos de la versión de PC (archivos .str como OBJECT_NAMES.str,
+UITEXT.str o UIHELPTEXT.str), que están cifrados, en un archivo .txt legible.
+No sirve para editar la versión de PS2, sólo se usa para consultar los textos del PC
+(por ejemplo, los nombres oficiales en español de las atracciones) y usarlos
+como referencia al traducir el .dat de PS2.
+
+Uso:
+  python bfst_decode.py OBJECT_NAMES.str -> crea OBJECT_NAMES.str.txt
+  python bfst_decode.py OBJECT_NAMES.str salida.txt -> lo guarda con ese nombre
+
+Cada línea del .txt es una frase. Los caracteres que no son letras (saltos de
+línea, formato y algunas tildes) aparecen como {xx}.
+
+Requisitos: Python 3.6 o superior, sin librerías extra.
+
+---------------------------------------------------------------------------------
+
+stringtables.php:
+
+Con este archivo puedes reparar los offsets del archivo .dat que hayas modificado.
+Los archivos .dat que usa el juego están en DATA.WAD\Text\translations\eur
+(en mi caso utilicé spa.dat y reemplacé ger.dat en la versión en castellano).
+El resto de archivos de idiomas no se usan y quedaron sin terminar.
+
+Se recomienda usar Notepad++. Si un texto no cabe en la pantalla, pulsa Enter
+donde quieras cortarlo para que siga en la línea siguiente (como referencia,
+en los textos de ayuda caben unos 30 caracteres por línea).
+
+IMPORTANTE (en Notepad++, abajo a la derecha):
+- Fin de línea: debe poner "Unix (LF)". Si pone "Windows (CR LF)", cámbialo en
+  Editar -> Conversión de fin de línea -> Unix (LF).
+- Codificación: debe poner "ANSI". No lo guardes en UTF-8 o las tildes y la ñ
+  saldrán mal en el juego.
+
+NOTAS: El archivo .dat contiene caracteres especiales como "NUL" o "DC1".
+"NUL" marca el final de cada frase y los del principio del archivo son la tabla
+de posiciones (offsets) que corrige stringtables.php. No borres ni toques
+ninguno de ellos.
