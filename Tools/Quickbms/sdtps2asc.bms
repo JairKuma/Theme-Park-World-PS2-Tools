@@ -1,0 +1,34 @@
+# File Count
+Get FC Short 0
+Get DUMMY Short 0
+
+# Header Index, Metadata location
+Math HI = FC
+Math HI * 4
+Math HI + 4
+
+# Loop offsets begin
+Get D Long 0
+For TE = 1 To FC
+
+  # Keep offset list item location
+  SavePos FS 0
+
+  # Read the index
+  GoTo HI
+  # Index var 1: index size
+  Get DD Long 0
+  # Progress index position by index size
+  Math HI + DD
+  # Index var 2: file size
+  Get FSI Long 0
+  # Index var 3: file name
+  GetDString FN 16 0
+  # Extract audio data
+  Log FN D FSI 0 0
+  # Return to last observed offset list item
+  GoTo FS 0
+
+# Loop offsets continue
+Get D Long 0
+Next TE
