@@ -6,7 +6,7 @@
 
 Este repositorio contiene herramientas de edición para Theme Park World PS2 PAL (Eng, Fre, Ger)
 
-En el repositorio de las herramientas verás un texto en español e inglés sobre cómo usar cada herramienta para futuras ediciones ya sea
+En el repositorio de las herramientas (tools) verás un texto en español e inglés sobre cómo usar cada herramienta para futuras ediciones ya sea
 sobre la misma edición al Castellano o incluso para otros idiomas que no fueron incluidos en PS2.
 
 LISTA DE HERRAMIENTAS UTILIZADAS (ordenadas alfabéticamente)
@@ -27,6 +27,8 @@ Ghidra 11.1.2: Usado para ver cómo el juego descomprime y comprime el .SSH GM y
 iso_find_audio.py: Busca en qué archivo y posición de la ISO están guardados los audios de un .SDT.
 
 Molly Square font: La fuente que usa Theme Park World en los archivos de carga y seleccionar lenguaje.
+
+Notepad++: Usado para editar spa.dat.
 
 pantalla_iso.py: Cambia la posición horizontal de la imagen (modo PAL) directamente dentro de la ISO, sin tener que extraer ni reconstruir nada. La versión traducida usa el valor 24 para que la imagen quede centrada en una TV real.
 
@@ -80,4 +82,6 @@ Ghidra: Reverse engineering del formato .SSH con compresión GM y funcionamiento
 Jaime Roca: Se usó sus voces originales de PC y PS1 para reemplazar las voces alemanas en PS2.
 
 Sander: Por compartir el código de su proyecto OPENTPW con el cual se hizo la herramienta para crear los carteles de las atracciones y de las puertas con el mismo estilo que en la versión de PC.
+
+
 
