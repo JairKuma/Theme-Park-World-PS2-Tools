@@ -1,0 +1,79 @@
+TPW SIGNS GENERATOR - Creador de carteles
+=========================================
+
+Crea los carteles de las atracciones y de las puertas de los parques con el
+mismo estilo que la versión de PC (mismas fuentes, rellenos, relieve y
+sombras), partiendo del archivo .sgn que trae cada .wad de PC, y los prepara
+en el tamaño de PS2 (128x64).
+
+El compositor está traducido a Python del código del proyecto OpenTPW de
+Sander (licencia MIT): https://github.com/meneerkrabs/OpenTPW
+
+ARCHIVOS
+- tpw_sign.py      : el creador de carteles (se usa desde la línea de comandos).
+- tpw_sign_gui.py  : ventana para crear los carteles viendo el resultado al
+                     momento y comparándolo con el cartel original de PS2.
+- *.TTF            : las fuentes que usan los carteles del juego.
+
+REQUISITOS
+  Python 3.6 o superior y estas librerías:
+    pip install numpy pillow fonttools scipy
+  (scipy solo hace falta para las opciones de contorno, sombra con grosor,
+  trazo y letra hueca).
+  Para cargar como referencia un .ssh de PS2 en la ventana, copia también
+  ssh_gm.py (carpeta Textures) en esta carpeta. Sin él, la referencia se
+  puede cargar en PNG.
+
+USO CON LA VENTANA (recomendado)
+  1. Abre tpw_sign_gui.py con doble clic.
+  2. "Abrir .wad": elige el .wad de PC de la atracción (extraído con
+     QuickBMS y el script PC Theme_Park_World_WAD.bms).
+  3. Escribe las dos líneas del cartel. La vista se actualiza sola.
+  4. "Cargar referencia": elige el sign_eng / sign_ger de PS2 para
+     compararlo debajo.
+  5. Ajusta tamaño, posición, fuente, sombra, etc. en las pestañas
+     "Línea 1" y "Línea 2".
+  6. "Exportar PS2" guarda el cartel en 128x64, listo para meterlo en el .ssh.
+  Con "Guardar ajustes" puedes guardar la configuración de cada cartel en
+  un .json para retomarlo más tarde. "Copiar comando" da la línea
+  equivalente para tpw_sign.py.
+
+USO DESDE LA LÍNEA DE COMANDOS
+  python tpw_sign.py atraccion.wad "LÍNEA 1" "LÍNEA 2" grande.png --ps2 sign_ger.png [opciones]
+
+  grande.png es el cartel de PC (256x128) y sign_ger.png el de PS2 (128x64).
+  Una línea vacía ("") no se dibuja. Sin opciones, el cartel sale igual que
+  en la versión de PC. Para ver todas las opciones:
+    python tpw_sign.py
+
+  Opciones más usadas:
+    --ajustar-ancho        estrecha y centra la línea si se sale por los lados
+    --tam1 / --tam2 P      tamaño de la línea en %
+    --mover1 / --mover2 N  baja (+) o sube (-) la línea N píxeles
+    --fuente1 / --fuente2  usa otra fuente del juego en esa línea
+    --sombra1 / --sombra2  añade una sombra (como hizo PS2 en algunos carteles)
+
+METER EL CARTEL EN EL JUEGO
+  1. Extrae con QuickBMS el .WAD del parque de PS2 (JUNGLE, HALLOW,
+     FANTASY, SPACE) o DATA.WAD (montañas rusas del modo Ultimate).
+  2. Busca la carpeta de la atracción (rides) y su sign_ger.ssh o el sign del idioma que vayas a reemplazar.
+  3. Mete tu PNG en el .ssh con ssh_gui.py (carpeta Textures), o con:
+       python ssh_gm.py encode sign_ger.ssh carpeta_png sign_ger_nuevo.ssh
+  4. Reinserta el .ssh en el .WAD con reimport2 (ver carpeta QuickBMS).
+
+  El .ssh nuevo nunca puede ocupar más que el original. Si un cartel no cabe,
+  ssh_gm.py baja la calidad lo justo para que quepa.
+
+CONSEJOS
+  - Compara siempre con el sign_eng / sign_fre / sign_ger de PS2: en algunos
+    carteles PS2 cambió fuentes, sombras y tuve que hacer retoques a mano usando esta herramienta.
+  - Los rellenos claros salen apagados; usa colores saturados o la opción
+    de luz (--luz1 / --luz2).
+  - Mira también el canal alfa del original (algunos carteles tienen las
+    letras huecas).
+
+FUENTES
+  BIGLA Big Limbo | BIGLOA Big Limbo hueca | CLUNA/CLUNAB Clunker |
+  EGGITAOE EggIt | GARGA/GARGSA/GARGSAI Gargamel | HAUNTAOE Haunt |
+  INTRA/INTRAB Intruder | KRELA/KRELAB Krelesanta | LINUPA LinusPlay |
+  TANNA/TANNAO Tannarin | YOUNIA Young Itch
