@@ -1,0 +1,46 @@
+QUICKBMS - Scripts usados en el proyecto
+========================================
+
+QuickBMS es un programa de Luigi Auriemma para extraer y reinsertar archivos
+de juegos mediante scripts (.bms). Descárgalo de su web oficial:
+https://aluigi.altervista.org/quickbms.htm
+
+SCRIPTS
+
+- quake3_revolution wad theme ps2.bms (por Luigi Auriemma):
+
+    Extrae los .WAD de la versión de PS2 (DATA.WAD, FRONTEND.WAD, JUNGLE.WAD,
+    HALLOW.WAD, FANTASY.WAD, SPACE.WAD...). Theme Park World PS2 usa el mismo
+    formato .WAD que Quake III Revolution, por eso sirve este script.
+    Es el que se usa también con reimport2 para volver a meter los archivos
+    modificados (textos, carteles, texturas...).
+
+- PC Theme_Park_World_WAD.bms (por Luigi Auriemma):
+    Extrae los .WAD de la versión de PC (por ejemplo, los .wad de cada atracción
+    con su cartel .sgn, que usa tpw_sign.py).
+
+- sdt ascii tpw pc.bms (por Ascii):
+    Extrae los sonidos de los .SDT de la versión de PC.
+
+- sdtps2asc.bms (por Ascii):
+    Extrae los sonidos de los .SDT de la versión de PS2.
+
+EXTRAER
+  1. Abre quickbms.exe.
+  2. Elige el script .bms.
+  3. Elige el archivo a extraer (.WAD o .SDT).
+  4. Elige la carpeta donde guardar lo extraído.
+
+REINSERTAR ARCHIVOS EN UN .WAD (reimport2)
+  reimport2 viene incluido con QuickBMS (reimport2.bat).
+  1. Extrae el .WAD como se indica arriba.
+  2. Sustituye en la carpeta extraída los archivos que hayas modificado,
+     con el MISMO nombre y en la MISMA subcarpeta. Borra de esa carpeta
+     los archivos que no hayas cambiado, para que solo se reinserten los nuevos.
+  3. Ejecuta reimport2.bat y elige: el mismo script .bms, el .WAD original
+     y la carpeta con los archivos modificados.
+  4. El .WAD se modifica directamente. reimport2, a diferencia de reimport,
+     admite archivos más grandes que los originales.
+
+Después hay que meter el .WAD modificado en la ISO (en este proyecto se
+regeneró con CD/DVD-ROM Generator).
