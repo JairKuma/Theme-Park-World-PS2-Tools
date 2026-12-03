@@ -1,0 +1,60 @@
+AUDIO - Voces del asesor (.SDT / .MAP)
+======================================
+
+Herramientas para extraer, convertir y montar las voces del asesor de PS2.
+Todas deben estar en la MISMA carpeta (unas usan a otras).
+
+Las voces de PS2 están en AUDIO\ADVISOR\<IDIOMA>\:
+  SPCHHD.SDT (los audios) + SPCHSFX.MAP y SPCHBANK.MAP (el índice).
+En la versión en castellano se reemplazó la carpeta GERMAN.
+Formato de las voces: MPEG-2 Layer II, mono, 22050 Hz, 48 kbps.
+
+REQUISITOS
+  Python 3.6 o superior y:
+    pip install numpy
+  ffmpeg y ffprobe accesibles desde la línea de comandos
+  (compruébalo con "ffmpeg -version"). Para voz_a_mp2.py el ffmpeg tiene
+  que incluir libtwolame (en Windows, la compilación "full", p. ej. de gyan.dev).
+
+ARCHIVOS
+- sdt_extract.py : extrae los .mp2 de un .SDT de PC o de PS2.
+    python sdt_extract.py archivo.SDT carpeta_salida
+    python sdt_extract.py archivo.SDT --lista        (solo muestra la tabla)
+
+- sdt_ps2_spanish.py : lee y reconstruye el .SDT/.MAP de PS2 y pasa las voces
+  del PC en español al .SDT de PS2.
+    python sdt_ps2_spanish.py PS2.SDT PS2_SPCHSFX.MAP PC_speechHD.SDT SALIDA
+
+- sdt_montar.py : monta el .SDT sustituyendo por nombre cada voz que tenga
+  un .mp2 en la carpeta indicada (sp_001.mp2...).
+    python sdt_montar.py SPCHHD.SDT SPCHSFX.MAP CARPETA_MP2 SALIDA
+
+- voz_a_mp2.py : convierte grabaciones (wav, mp3...) al formato del juego,
+  recorta silencios e iguala el volumen. El nombre del .mp2 se saca del
+  principio del nombre del archivo (Adds_37 ch28_p065.wav -> Adds_37.mp2).
+    python voz_a_mp2.py CARPETA_ENTRADA CARPETA_SALIDA [--lufs -19.5] [--presencia 2]
+
+- sdt_ps2_import.py : mete grabaciones propias directamente en el .SDT,
+  por nombre (PS2_1.wav -> PS2_1.mp2).
+    python sdt_ps2_import.py SPCHHD.SDT SPCHSFX.MAP CARPETA_WAV SALIDA
+
+- voces_extra.py : añade voces nuevas que la PS2 no traía (del PC o de PS1)
+  y las conecta a sus mensajes en el ejecutable (SLES_500.32).
+    1) python voces_extra.py sdt SPCHHD.SDT SPCHSFX.MAP speechHD_PC.SDT SALIDA [CARPETA_MP2_PS1]
+    2) python voces_extra.py exe SLES_500.32 SALIDA\SPCHHD.SDT SLES_nuevo
+  IMPORTANTE: el ejecutable es el mismo para los tres idiomas, así que hay
+  que hacer el paso 1 en ENGLISH, FRENCH y GERMAN (mismas voces nuevas en el
+  mismo orden). Nunca mezcles un SLES con voces extra con un .SDT de 170
+  voces, ni al revés: el juego se cuelga.
+
+- xa_extract.py : extrae las voces de PS1 (archivo ADVISOR.TPW, en formato
+  CD-XA) a WAV. El archivo se extrae en modo RAW (2352 bytes/sector, por
+  ejemplo con ISOBuster). En ADVISOR.TPW el español está en los canales
+  4, 12, 20 y 28.
+    python xa_extract.py ADVISOR.TPW CARPETA --channels 4,12,20,28
+
+NOTAS
+  - Las voces de PS1 (18900 Hz) tienen sonido hasta ~9 kHz, y el formato de
+    PS2 llega a ~11 kHz. Con libtwolame se conserva todo; el codificador
+    "mp2" que trae ffmpeg por defecto corta los agudos y la voz suena
+    "metida en una caja".
