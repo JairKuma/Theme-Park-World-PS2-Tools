@@ -1,0 +1,36 @@
+SCREEN - Posición de pantalla (PAL, SLES-50032)
+===============================================
+
+En la versión PAL la imagen sale desplazada hacia la derecha: en una TV
+real se pierde parte del borde derecho. El propio juego fija la posición
+en cada cuadro, por eso el ajuste de pantalla (GSM) de OPL no la mueve.
+
+Estas herramientas cambian ese valor en el ejecutable del juego.
+  - Valor de fábrica: 80
+  - Valor usado en la traducción: 24 (imagen centrada, comprobado en TV real)
+  - Menos valor = imagen más a la izquierda. Admite números negativos.
+  - Aproximadamente 3 unidades = 1 píxel.
+
+REQUISITOS
+  Python 3.6 o superior. No necesita librerías extra.
+
+PANTALLA_ISO.PY (recomendado)
+  Cambia el valor directamente dentro de la ISO, sin extraer ni
+  reconstruir nada (solo escribe 4 bytes).
+    python pantalla_iso.py juego.iso         -> muestra el valor actual
+    python pantalla_iso.py juego.iso 24      -> lo cambia a 24
+    python pantalla_iso.py juego.iso 80      -> vuelve al valor de fábrica
+  La primera vez guarda el valor original en juego.iso.pos_bak.txt.
+
+PANTALLA_POS.PY
+  Hace lo mismo, pero sobre el SLES_500.32 ya extraído de la ISO (útil si
+  vas a reconstruir la ISO de todas formas). Antes de cambiarlo guarda una
+  copia en SLES_500.32.bak.
+    python pantalla_pos.py SLES_500.32       -> muestra el valor actual
+    python pantalla_pos.py SLES_500.32 24    -> lo cambia a 24
+
+NOTAS
+  - Solo afecta al modo PAL de 50 Hz.
+  - PCSX2 1.6 no sirve para comprobarlo porque siempre centra la imagen.
+    Para medirlo usa PCSX2 2.x con "Mostrar overscan" activado o, mejor,
+    una TV real.
