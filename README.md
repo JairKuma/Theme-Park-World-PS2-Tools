@@ -83,5 +83,13 @@ Jaime Roca: Se usó sus voces originales de PC y PS1 para reemplazar las voces a
 
 Sander: Por compartir el código de su proyecto OPENTPW con el cual se hizo la herramienta para crear los carteles de las atracciones y de las puertas con el mismo estilo que en la versión de PC.
 
+<div align="center">
+
+Si te ha gustado el proyecto y quieres apoyarme, puedes invitarme a un café en Ko-fi.
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Apóyame-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/hdflsite)
+
+</div>
+
 
 
