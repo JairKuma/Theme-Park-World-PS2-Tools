@@ -1,0 +1,34 @@
+TEXTURES - Texturas de PS2 (.SSH) y de PC (.WCT)
+================================================
+
+ARCHIVOS
+- ssh_gm.py   : convierte las texturas .SSH de PS2 (compresión "GM") a PNG
+                y de PNG a .SSH.
+- ssh_gui.py  : ventana para cambiar la textura de un .SSH sin usar comandos.
+                Necesita ssh_gm.py en la misma carpeta.
+- wct_decode.py : convierte las texturas .WCT de la versión de PC a PNG
+
+REQUISITOS
+  Python 3.6 o superior y:
+    pip install numpy pillow
+
+SSH_GUI.PY (recomendado)
+  1. Abre ssh_gui.py con doble clic.
+  2. "Abrir .ssh": elige el .ssh (p. ej. sign_ger.ssh) y verás lo que tiene.
+  3. "Cargar PNG": elige tu PNG nuevo. Si no mide lo mismo, se ajusta.
+  4. "Guardar .ssh": guarda el .ssh nuevo. Al terminar se comprueba solo.
+  "Exportar PNG" guarda como PNG lo que hay dentro del .ssh abierto.
+  Doble clic en una vista para verla a tamaño real.
+
+SSH_GM.PY (línea de comandos)
+  python ssh_gm.py decode archivo.ssh carpeta -> saca las texturas en PNG
+  python ssh_gm.py encode archivo.ssh carpeta_png nuevo.ssh
+     -> vuelve a meter cada PNG que se llame como la textura (p. ej. sign_ger.png)
+
+WCT_DECODE.PY
+  python wct_decode.py archivo.wct salida.png
+
+NOTAS
+  El formato "GM" de PS2 se descifró con Ghidra a partir de la rutina del
+  juego que envía las texturas al decodificador de vídeo (IPU) de la PS2:
+  es una imagen comprimida como un fotograma MPEG-1.
